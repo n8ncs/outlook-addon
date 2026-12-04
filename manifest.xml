@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sjabloon: build.mjs vult https://n8ncs.github.io/outlook-addon in (de HTTPS-map waar dist/ gehost wordt) en schrijft dist/manifest.xml.
+     Dat bestand uploadt de beheerder in het Microsoft 365-beheercentrum (Geïntegreerde apps). -->
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides/1.0"
+           xsi:type="MailApp">
+  <Id>782c3b5f-e188-4563-b931-922790d757fc</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>b2btax</ProviderName>
+  <DefaultLocale>nl-NL</DefaultLocale>
+  <DisplayName DefaultValue="Dossiernummer"/>
+  <Description DefaultValue="Zet het APR-dossiernummer van de ontvanger in het onderwerp van mails vanuit support@."/>
+  <IconUrl DefaultValue="https://n8ncs.github.io/outlook-addon/icon-64.png"/>
+  <HighResolutionIconUrl DefaultValue="https://n8ncs.github.io/outlook-addon/icon-128.png"/>
+  <SupportUrl DefaultValue="https://www.b2btax.be"/>
+  <AppDomains>
+    <AppDomain>https://n8ncs.github.io/outlook-addon</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Mailbox"/>
+  </Hosts>
+  <Requirements>
+    <Sets>
+      <Set Name="Mailbox" MinVersion="1.1"/>
+    </Sets>
+  </Requirements>
+  <FormSettings>
+    <Form xsi:type="ItemEdit">
+      <DesktopSettings>
+        <SourceLocation DefaultValue="https://n8ncs.github.io/outlook-addon/taskpane.html"/>
+      </DesktopSettings>
+    </Form>
+  </FormSettings>
+  <Permissions>ReadWriteItem</Permissions>
+  <Rule xsi:type="RuleCollection" Mode="Or">
+    <Rule xsi:type="ItemIs" ItemType="Message" FormType="Edit"/>
+  </Rule>
+  <DisableEntityHighlighting>false</DisableEntityHighlighting>
+
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides/1.1" xsi:type="VersionOverridesV1_1">
+      <Requirements>
+        <bt:Sets DefaultMinVersion="1.12">
+          <bt:Set Name="Mailbox"/>
+        </bt:Sets>
+      </Requirements>
+      <Hosts>
+        <Host xsi:type="MailHost">
+          <Runtimes>
+            <!-- Web, nieuwe Outlook en Mac: commands.html. Klassieke Outlook voor Windows: launchevent.js. -->
+            <Runtime resid="Runtime.Url">
+              <Override type="javascript" resid="JSRuntime.Url"/>
+            </Runtime>
+          </Runtimes>
+          <DesktopFormFactor>
+            <FunctionFile resid="Runtime.Url"/>
+            <ExtensionPoint xsi:type="MessageComposeCommandSurface">
+              <OfficeTab id="TabDefault">
+                <Group id="dossier.groep">
+                  <Label resid="Groep.Label"/>
+                  <Control xsi:type="Button" id="dossier.kies">
+                    <Label resid="Knop.Label"/>
+                    <Supertip>
+                      <Title resid="Knop.Label"/>
+                      <Description resid="Knop.Uitleg"/>
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="Icon.16"/>
+                      <bt:Image size="32" resid="Icon.32"/>
+                      <bt:Image size="80" resid="Icon.80"/>
+                    </Icon>
+                    <Action xsi:type="ShowTaskpane">
+                      <SourceLocation resid="Taskpane.Url"/>
+                    </Action>
+                  </Control>
+                </Group>
+              </OfficeTab>
+            </ExtensionPoint>
+            <ExtensionPoint xsi:type="LaunchEvent">
+              <LaunchEvents>
+                <LaunchEvent Type="OnNewMessageCompose" FunctionName="bijStart"/>
+                <LaunchEvent Type="OnMessageRecipientsChanged" FunctionName="bijOntvanger"/>
+                <LaunchEvent Type="OnMessageFromChanged" FunctionName="bijAfzender"/>
+                <LaunchEvent Type="OnMessageSend" FunctionName="bijVerzenden" SendMode="PromptUser"/>
+              </LaunchEvents>
+              <SourceLocation resid="Runtime.Url"/>
+            </ExtensionPoint>
+          </DesktopFormFactor>
+        </Host>
+      </Hosts>
+      <Resources>
+        <bt:Images>
+          <bt:Image id="Icon.16" DefaultValue="https://n8ncs.github.io/outlook-addon/icon-16.png"/>
+          <bt:Image id="Icon.32" DefaultValue="https://n8ncs.github.io/outlook-addon/icon-32.png"/>
+          <bt:Image id="Icon.80" DefaultValue="https://n8ncs.github.io/outlook-addon/icon-80.png"/>
+        </bt:Images>
+        <bt:Urls>
+          <bt:Url id="Runtime.Url" DefaultValue="https://n8ncs.github.io/outlook-addon/commands.html"/>
+          <bt:Url id="JSRuntime.Url" DefaultValue="https://n8ncs.github.io/outlook-addon/launchevent.js"/>
+          <bt:Url id="Taskpane.Url" DefaultValue="https://n8ncs.github.io/outlook-addon/taskpane.html"/>
+        </bt:Urls>
+        <bt:ShortStrings>
+          <bt:String id="Groep.Label" DefaultValue="b2btax"/>
+          <bt:String id="Knop.Label" DefaultValue="Dossier kiezen"/>
+        </bt:ShortStrings>
+        <bt:LongStrings>
+          <bt:String id="Knop.Uitleg" DefaultValue="Kies het dossier als de ontvanger bij meerdere dossiers hoort of niet in AdminPulse staat."/>
+        </bt:LongStrings>
+      </Resources>
+    </VersionOverrides>
+  </VersionOverrides>
+</OfficeApp>

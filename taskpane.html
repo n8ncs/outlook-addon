@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dossier kiezen</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <style>
+    body{font:14px/1.4 "Segoe UI",system-ui,sans-serif;margin:12px;color:#1b1b1b}
+    input{width:100%;box-sizing:border-box;padding:6px 8px;margin:8px 0;border:1px solid #8a8886;border-radius:4px;font:inherit}
+    #lijst{display:flex;flex-direction:column;gap:6px}
+    button{text-align:left;padding:8px;border:1px solid #c8c6c4;border-radius:4px;background:#fff;cursor:pointer;font:inherit}
+    button:hover{background:#f3f2f1}
+    .stil,#status{color:#605e5c}
+    #status{margin-top:12px;font-weight:600}
+  </style>
+</head>
+<body>
+  <p id="uitleg">Dossierlijst laden…</p>
+  <input id="zoek" type="search" placeholder="Naam of APR-nummer" aria-label="Zoek een dossier">
+  <div id="lijst"></div>
+  <p id="status" role="status"></p>
+  <script src="taskpane.js"></script>
+</body>
+</html>
